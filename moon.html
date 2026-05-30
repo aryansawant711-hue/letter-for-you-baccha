@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter For You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- 1. Fly-in Animation for the Container --- */
+        .wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: flyIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes flyIn {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(15deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* --- New: Cute Intro Message Styling --- */
+        .intro-msg {
+            font-size: 1.4rem;
+            color: #d90429;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* --- 2. Envelope Styling --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f07167;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        /* Envelope Flap (Top) */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #df5e54;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+        }
+
+        /* Envelope Front Sides */
+        .envelope-wrapper::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #f48c82;
+            border-right: 150px solid #f48c82;
+            border-bottom: 100px solid #f27f74;
+            border-top: 100px solid transparent;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 3;
+        }
+
+        /* --- 3. The Secret Letter Inside --- */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 260px;
+            height: 170px;
+            background-color: #fffaf0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), height 0.8s ease, z-index 0s 0.4s;
+            overflow-y: auto;
+            color: #4a4a4a;
+        }
+
+        .letter h2 {
+            font-size: 1.2rem;
+            color: #d90429;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .letter p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* --- 4. Open State Animations --- */
+        .wrapper.open .envelope-wrapper::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .wrapper.open .letter {
+            transform: translateY(-130px);
+            height: 280px;
+            z-index: 5;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- 5. Action Button --- */
+        .open-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #d90429;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .open-btn:hover {
+            background-color: #ef233c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(217, 4, 41, 0.6);
+        }
+
+        .open-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* --- 6. Heart Shower Particles --- */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper" id="envelopeContainer">
+        <!-- The message prompt at the top -->
+        <div class="intro-msg">Here's a letter for youu baccha 🥺❤️</div>
+
+        <!-- The Envelope structure -->
+        <div class="envelope-wrapper" id="envelope">
+            <!-- The actual letter hidden inside -->
+            <div class="letter" id="letter">
+                <h2>Hey Sweetheart, ❤️</h2>
+                <p>
+                   I just wanted to tell you something that i cant express when i am with you. 
+                    You bring a lot joy in my life , whenever i am with you i dont feel anything around me! i just want to make you feel safe with me.
+                    My day sounds boring if i dont see you atleast once , by the way " eak bar dekhlu fir bhi mann nahi bharta"😭......
+                    I like those cute big eyes of your's, jab tumhe muze dekhne ke liye upar dekhna padta tab yaar🤭 kitni cute lagti tu😚 aise chote bacchi ki tarah dekhti.
+                    And you may be thiking why i hug you a lot ? the answer is i like it😚 to hug you, and second you feel like a small baccha whenerve i hug you.
+                    ahhhh...just joking 😂! but actually i really miss you 🥹😭, i just want to spend a little time more with you whenever we meet , i just hug you tightly coz i dont 
+                    want to let you go😭....
+                   Sometimes i do it to much but dont be irritated 🥲 i really needed it😭 and you to i knew.
+                    And........And....And..you are my precious stone! yes stone😗 coz diamond is also a stone 🙂‍↕️ and i dont want anyone to steal it.
+                    You are to pretty,Gorgeous and tiny🤭 but i still like the way you are🥰.Dont ever try to change yourself.                             
+                    <br><br>
+                    i wont say "Thank you ".Thank you are made for strangers not for loved ones. And  Consider this little shower of hearts a reflection of how much you are appreciated!
+                    i wont say you are mine😗! (should i say it🥺? " YOU ARE MINE") <-----I will wait for the reply for this question...BUT I AM YOUR'S no excuse !you subscribed my    
+                    premium package and it will never expire.                      
+                    <br><br>
+                    With all my love, <br>
+                    An Admirer ✨LOVE YOU BACCHA❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- Fully functioning Interactive Button -->
+        <button class="open-btn" id="actionBtn">Click to Open Letter</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('actionBtn');
+        const container = document.getElementById('envelopeContainer');
+        let isOpened = false;
+        let heartInterval;
+
+        btn.addEventListener('click', () => {
+            if (!isOpened) {
+                // Open the letter
+                container.classList.add('open');
+                btn.textContent = 'Close Letter';
+                isOpened = true;
+                
+                // Start the heart shower
+                startHeartShower();
+            } else {
+                // Close the letter
+                container.classList.remove('open');
+                btn.textContent = 'Click to Open Letter';
+                isOpened = false;
+                
+                // Stop the heart shower
+                stopHeartShower();
+            }
+        });
+
+        // Function to create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomize heart styles
+            const heartTypes = ['❤️', '💖', '💝', '💕', '💗'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Random horizontal start position
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // Randomize sizes
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            // Randomize animation speed (between 3s and 6s)
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            
+            // Randomize transparency
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+            document.body.appendChild(heart);
+
+            // Remove heart after it falls off screen
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function startHeartShower() {
+            // Immediately spawn a few hearts
+            for(let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+            // Keep spawning hearts
+            heartInterval = setInterval(createHeart, 300);
+        }
+
+        function stopHeartShower() {
+            clearInterval(heartInterval);
+        }
+    </script>
+</body>
+</html>
